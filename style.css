@@ -1,33 +1,34 @@
 :root {
   --navy: #1a3a6e;
-  --navy-deep: #d0e8fa;
+  --sky-pale: #d0e8fa;
   --cyan: #4dd9f0;
-  --cyan-glow: #00bfe0;
-  --red: #c0392b;
+  --cyan-deep: #00bfe0;
   --paper: #f7f7f5;
-  --paper-tint: #eeecea;
   --ink: #1a1f2e;
   --ink-soft: #5a6070;
   --ink-faint: #a8adb8;
-  --line: #dcdde0;
   /* ── Blue & White palette ── */
-  --pink:           #4f8eff;
-  --pink-soft:      rgba(79,142,255,0.18);
-  --pink-glow:      rgba(79,142,255,0.45);
-  --lavender:       #a8cfff;
-  --lavender-soft:  rgba(168,207,255,0.18);
-  --lavender-glow:  rgba(168,207,255,0.45);
+  --blue:           #4f8eff;
+  --blue-soft:      rgba(79,142,255,0.18);
+  --blue-glow:      rgba(79,142,255,0.45);
+  --sky:       #a8cfff;
+  --sky-soft:  rgba(168,207,255,0.18);
   /* ── 瞳の色（amber）。青一色になりがちな配色に、なうこ本人の温かみを差す ── */
   --amber:          #f2a541;
   --amber-glow:     rgba(242,165,65,0.5);
   --char-size:      min(340px, 82vw);
+  /* ── Fonts / Easing ── */
+  --font-round:     'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  --font-body:      'Noto Sans JP', sans-serif;
+  --font-mono:      'Space Mono', monospace;
+  --ease-bounce:    cubic-bezier(0.34,1.56,0.64,1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-body);
   font-weight: 300;
   background: var(--paper);
   color: var(--ink);
@@ -39,10 +40,6 @@ body {
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes glowPulse {
-  0%,100% { text-shadow: 0 0 8px rgba(77,217,240,0.4); }
-  50%      { text-shadow: 0 0 22px rgba(77,217,240,0.9), 0 0 40px rgba(77,217,240,0.3); }
 }
 @keyframes scanline {
   0%   { transform: translateY(-100%); }
@@ -56,7 +53,7 @@ body {
   0%,100% { filter: drop-shadow(0 0 6px var(--cyan)); }
   50%      { filter: drop-shadow(0 0 18px var(--cyan)) drop-shadow(0 0 32px rgba(77,217,240,0.5)); }
 }
-@keyframes glowPulsePink {
+@keyframes nameGlow {
   0%,100% { text-shadow: 0 0 8px rgba(77,217,240,0.4), 0 0 12px rgba(79,142,255,0.2); }
   50%      { text-shadow: 0 0 22px rgba(77,217,240,0.9), 0 0 40px rgba(79,142,255,0.4), 0 0 60px rgba(168,207,255,0.3); }
 }
@@ -83,6 +80,14 @@ body {
   50%      { background-position: 100% 50%; }
 }
 
+/* ── Keyboard focus ── */
+a:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.btn-yt:focus-visible { border-radius: 999px; }
+
 /* ── Header ── */
 header {
   position: fixed;
@@ -98,7 +103,7 @@ header {
 }
 
 .header-name {
-  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-round);
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.1em;
@@ -108,17 +113,17 @@ header {
 }
 
 .header-name:hover {
-  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  background: linear-gradient(135deg, var(--blue), var(--sky));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .header-tag {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.12em;
-  background: linear-gradient(90deg, var(--cyan-glow), var(--pink));
+  background: linear-gradient(90deg, var(--cyan-deep), var(--blue));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -127,7 +132,7 @@ header {
 /* ── Hero ── */
 .hero {
   min-height: 100svh;
-  background: var(--navy-deep);
+  background: var(--sky-pale);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -194,15 +199,15 @@ header {
   border-radius: 50%;
   padding: 4px;
   background: conic-gradient(
-    var(--pink)    0deg,
+    var(--blue)    0deg,
     var(--cyan)    100deg,
     var(--amber)   190deg,
-    var(--lavender) 280deg,
-    var(--pink)    360deg
+    var(--sky) 280deg,
+    var(--blue)    360deg
   );
   position: relative;
   animation:
-    popIn 1s cubic-bezier(0.34,1.56,0.64,1) both 0.2s,
+    popIn 1s var(--ease-bounce) both 0.2s,
     floatChar 5s ease-in-out 1.2s infinite;
 }
 
@@ -211,9 +216,8 @@ header {
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--pink-glow) 0%, var(--amber-glow) 45%, transparent 70%);
+  background: radial-gradient(circle, var(--blue-glow) 0%, var(--amber-glow) 45%, transparent 70%);
   z-index: -1;
-  animation: glowPulse 3s ease-in-out infinite;
 }
 
 .char-glow-ring::after {
@@ -221,7 +225,7 @@ header {
   position: absolute;
   inset: 4px;
   border-radius: 50%;
-  background: var(--navy-deep);
+  background: var(--sky-pale);
   z-index: 0;
 }
 
@@ -255,8 +259,8 @@ header {
   user-select: none;
 }
 
-.particle.heart::before { content: '♡'; color: var(--pink); }
-.particle.star::before  { content: '✦'; color: var(--lavender); }
+.particle.heart::before { content: '♡'; color: var(--blue); }
+.particle.star::before  { content: '✦'; color: var(--sky); }
 
 /* Cat ear SVG */
 .hero-ears {
@@ -267,7 +271,7 @@ header {
 }
 
 .hero-loading {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.35em;
   color: var(--cyan);
@@ -282,7 +286,7 @@ header {
 }
 
 .hero-name {
-  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-round);
   font-weight: 700;
   font-size: clamp(4rem, 12vw, 9rem);
   letter-spacing: -0.02em;
@@ -290,12 +294,12 @@ header {
   color: var(--navy);
   position: relative;
   z-index: 2;
-  animation: fadeUp 0.9s ease both 0.35s, glowPulsePink 4s ease-in-out 2s infinite;
+  animation: fadeUp 0.9s ease both 0.35s, nameGlow 4s ease-in-out 2s infinite;
 }
 
 .hero-tagline {
   margin-top: 1.4rem;
-  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-round);
   font-size: clamp(0.9rem, 2vw, 1.15rem);
   color: rgba(26,58,110,0.75);
   letter-spacing: 0.18em;
@@ -306,7 +310,7 @@ header {
 
 .hero-hashtag {
   margin-top: 1rem;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--amber);
   letter-spacing: 0.12em;
@@ -320,7 +324,7 @@ header {
   bottom: 2.4rem;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.28em;
   color: rgba(26,58,110,0.4);
@@ -329,18 +333,19 @@ header {
 }
 
 /* ── Sections ── */
-section {
+.section {
   max-width: 740px;
   margin: 0 auto;
   padding: 6rem 2rem;
 }
 
 .section-label {
-  font-family: 'Space Mono', monospace;
+  font-weight: 300;
+  font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--cyan-glow);
+  color: var(--cyan-deep);
   margin-bottom: 3rem;
   display: flex;
   align-items: center;
@@ -349,7 +354,7 @@ section {
 
 .section-label::before {
   content: '♡';
-  color: var(--pink);
+  color: var(--blue);
   font-size: 0.75rem;
   animation: twinkle 2s ease-in-out infinite;
 }
@@ -363,7 +368,7 @@ section {
 
 /* ── About ── */
 .about-lead {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1.2rem, 2.8vw, 1.55rem);
   font-weight: 300;
   line-height: 2.1;
@@ -383,7 +388,7 @@ section {
   bottom: -2px;
   left: 0; right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  background: linear-gradient(90deg, var(--blue), var(--sky));
 }
 
 .about-body {
@@ -398,14 +403,14 @@ section {
   align-items: center;
   gap: 0.5rem;
   background: linear-gradient(135deg, var(--navy), #0f2040);
-  color: var(--pink);
-  font-family: 'Space Mono', monospace;
+  color: var(--blue);
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   padding: 0.4rem 1.1rem;
   margin-bottom: 1.8rem;
   border-radius: 999px;
-  border: 1px solid var(--lavender-soft);
+  border: 1px solid var(--sky-soft);
 }
 
 .profile-badge span.dot {
@@ -421,15 +426,12 @@ section {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  background: transparent;
-  border: none;
-  margin-top: 0;
 }
 
 .topic-item {
   background: var(--paper);
   padding: 1.6rem 1.8rem;
-  transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1),
+  transition: transform 0.22s var(--ease-bounce),
               box-shadow 0.22s ease,
               background 0.2s;
   position: relative;
@@ -443,7 +445,7 @@ section {
   position: absolute;
   inset: 0;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--pink-soft), var(--lavender-soft));
+  background: linear-gradient(135deg, var(--blue-soft), var(--sky-soft));
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -455,7 +457,7 @@ section {
 .topic-item:hover::before { opacity: 1; }
 
 .topic-num {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.6rem;
   color: var(--amber);
   letter-spacing: 0.1em;
@@ -465,7 +467,7 @@ section {
 }
 
 .topic-title {
-  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-round);
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--navy);
@@ -495,22 +497,19 @@ section {
 .ribbon-line {
   flex: 1;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--pink), var(--lavender), transparent);
+  background: linear-gradient(90deg, transparent, var(--blue), var(--sky), transparent);
   background-size: 200% 100%;
   animation: ribbonWave 3s ease-in-out infinite;
 }
 
 .ribbon-icon {
-  color: var(--pink);
+  color: var(--blue);
   font-size: 1rem;
   animation: twinkle 2s ease-in-out infinite;
 }
 
 /* ── Gallery ── */
-.gallery-section {
-  max-width: 960px;
-  padding: 6rem 2rem;
-}
+.gallery-section { max-width: 960px; }
 
 .gallery-grid {
   display: grid;
@@ -522,7 +521,7 @@ section {
   border-radius: 16px;
   overflow: hidden;
   border: 1.5px solid rgba(79,142,255,0.2);
-  transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1),
+  transition: transform 0.22s var(--ease-bounce),
               box-shadow 0.22s ease;
   background: var(--paper);
   position: relative;
@@ -546,7 +545,7 @@ section {
 
 /* ── CTA ── */
 .cta-section {
-  background: var(--navy-deep);
+  background: var(--sky-pale);
   padding: 7rem 2rem 8rem;
   text-align: center;
   position: relative;
@@ -568,7 +567,7 @@ section {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--pink), var(--lavender), var(--cyan), var(--lavender), var(--pink));
+  background: linear-gradient(90deg, var(--blue), var(--sky), var(--cyan), var(--sky), var(--blue));
   background-size: 200% 100%;
   animation: ribbonWave 4s linear infinite;
   z-index: 3;
@@ -577,15 +576,15 @@ section {
 .cta-inner { position: relative; z-index: 2; }
 
 .cta-eyebrow {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.32em;
-  color: var(--pink);
+  color: var(--blue);
   margin-bottom: 2rem;
 }
 
 .cta-heading {
-  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-round);
   font-size: clamp(1.5rem, 4vw, 2.6rem);
   font-weight: 300;
   color: var(--navy);
@@ -607,7 +606,7 @@ section {
   background: transparent;
   color: var(--navy);
   text-decoration: none;
-  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-round);
   font-size: 0.82rem;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -623,7 +622,7 @@ section {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  background: linear-gradient(135deg, var(--blue), var(--sky));
   border-radius: 999px;
   transform: translateX(-101%);
   transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
@@ -631,7 +630,7 @@ section {
 
 .btn-yt:hover {
   color: #fff;
-  border-color: var(--pink);
+  border-color: var(--blue);
 }
 
 .btn-yt:hover::before { transform: translateX(0); }
@@ -646,7 +645,7 @@ section {
   gap: 0.5rem;
   color: rgba(26,58,110,0.55);
   text-decoration: none;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   transition: color 0.2s;
@@ -658,13 +657,13 @@ section {
 
 /* ── Footer ── */
 footer {
-  background: var(--navy-deep);
+  background: var(--sky-pale);
   border-top: 1px solid rgba(79,142,255,0.18);
   padding: 1.8rem 3rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.62rem;
   color: rgba(26,58,110,0.45);
   letter-spacing: 0.12em;
@@ -672,16 +671,16 @@ footer {
 
 footer span:first-child::before {
   content: '♡ ';
-  color: var(--pink);
+  color: var(--blue);
 }
 
-/* ── Scroll reveal ── */
-.reveal {
+/* ── Scroll reveal（JS無効時は最初から表示） ── */
+.js .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.75s ease, transform 0.75s ease;
 }
-.reveal.visible { opacity: 1; transform: none; }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 /* ── Tablet/Mobile ── */
 @media (max-width: 768px) {
@@ -708,4 +707,15 @@ footer span:first-child::before {
   .topics-grid { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+/* ── 動きを減らす設定の端末ではアニメーションを止める ── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .hero-scanline { display: none; }
 }

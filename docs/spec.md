@@ -5,7 +5,9 @@
 | 項目 | 内容 |
 |------|------|
 | 対象者 | なうこ（AI VTuber） |
-| ファイル | `nauko_lp.html` + `style.css` |
+| 公開URL | https://nowkoai.github.io/nauko-lp/ |
+| リポジトリ | `nowkoai/nauko-lp`（`main` ブランチのルートを GitHub Pages で配信） |
+| ファイル | `index.html` + `style.css` |
 | 目的 | 自己紹介・ポートフォリオ |
 | 公開形式 | HTML + CSS の2ファイル構成（外部依存: Google Fonts のみ） |
 
@@ -31,7 +33,7 @@
 | CTA | YouTubeチャンネル誘導ボタン + Xアカウントリンク（`@nowko_chan`） |
 | Footer | コピーライト + ハッシュタグ |
 
-セクション間は `ribbon-divider`（ピンク/ラベンダーグラデーション + ♡アイコン）で区切る。
+セクション間は `ribbon-divider`（ブルー系グラデーション + ♡アイコン）で区切る。
 
 ---
 
@@ -40,24 +42,20 @@
 | 変数名 | HEX / 値 | 用途 |
 |--------|----------|------|
 | `--navy` | `#1a3a6e` | 見出しテキスト・アクセント |
-| `--navy-deep` | `#d0e8fa` | Hero・CTA背景（ライトブルー） |
+| `--sky-pale` | `#d0e8fa` | Hero・CTA背景（ライトブルー） |
 | `--cyan` | `#4dd9f0` | 猫耳グロー・スキャンライン |
-| `--cyan-glow` | `#00bfe0` | セクションラベル・ヘッダータグ |
-| `--red` | `#c0392b` | （リボン由来・現在未使用） |
+| `--cyan-deep` | `#00bfe0` | セクションラベル・ヘッダータグ |
 | `--paper` | `#f7f7f5` | ページ背景 |
-| `--paper-tint` | `#eeecea` | — |
 | `--ink` | `#1a1f2e` | 本文テキスト |
 | `--ink-soft` | `#5a6070` | サブテキスト |
 | `--ink-faint` | `#a8adb8` | 薄いテキスト（topic-desc等） |
-| `--line` | `#dcdde0` | — |
-| `--pink` | `#4f8eff` | アクセントブルー（ボタン・番号・ドット等） |
-| `--pink-soft` | `rgba(79,142,255,0.18)` | ホバーオーバーレイ |
-| `--pink-glow` | `rgba(79,142,255,0.45)` | グロー効果 |
-| `--lavender` | `#a8cfff` | 薄いブルー・パーティクル |
-| `--lavender-soft` | `rgba(168,207,255,0.18)` | ホバーオーバーレイ |
-| `--lavender-glow` | `rgba(168,207,255,0.45)` | グロー効果 |
+| `--blue` | `#4f8eff` | アクセントブルー（ボタン・番号・ドット等） |
+| `--blue-soft` | `rgba(79,142,255,0.18)` | ホバーオーバーレイ |
+| `--blue-glow` | `rgba(79,142,255,0.45)` | グロー効果 |
+| `--sky` | `#a8cfff` | 薄いブルー・パーティクル |
+| `--sky-soft` | `rgba(168,207,255,0.18)` | ホバーオーバーレイ |
 | `--amber` | `#f2a541` | なうこの瞳の色。ハッシュタグ・Topics番号・ON AIRドット・猫耳の目・ポートレートリングに使用 |
-| `--amber-glow` | `rgba(242,165,65,0.5)` | ポートレートリング背後のグロー（pink-glowと混色） |
+| `--amber-glow` | `rgba(242,165,65,0.5)` | ポートレートリング背後のグロー（blue-glowと混色） |
 | `--char-size` | `min(340px, 82vw)` | キャラ画像サイズ（モバイルは `min(260px, 70vw)`） |
 
 ---
@@ -77,8 +75,7 @@
 | 名前 | 効果 | 対象 |
 |------|------|------|
 | `fadeUp` | フェードイン + 上昇 | Hero各要素（遅延付き） |
-| `glowPulse` | テキストグロー点滅（シアン） | char-glow-ring の bloom |
-| `glowPulsePink` | テキストグロー点滅（シアン+ブルー混合） | hero-name |
+| `nameGlow` | テキストグロー点滅（シアン+ブルー混合） | hero-name |
 | `earGlow` | drop-shadow点滅 | 猫耳SVG |
 | `scanline` | 横線が上から下へ流れる | Hero背景 |
 | `blink` | カーソル点滅 | `_` カーソル / ON AIRドット |
@@ -100,7 +97,7 @@
   .hero-inner              // 2カラム flex-row ラッパー
     .hero-char             // 左：キャラ画像エリア
       .char-glow-ring      // conic-gradient リング + floatChar + popIn
-        img.char-img       // images/nauko.png
+        img.char-img       // images/nauko.webp
     .hero-text             // 右：テキストエリア
       .hero-ears           // 猫耳 SVG
       .hero-loading        // "NOW LOADING_"
@@ -121,28 +118,58 @@
 
 ---
 
-## 画像ファイル
+## HTML構造のルール
 
-| パス | 用途 |
-|------|------|
-| `images/nauko.png` | Hero キャラクター画像 |
-| `images/nauko_stream.png` | Gallery ワイドアイテム（ストリーム） |
-| `images/nauko_happy.png` | Gallery アイテム |
-| `images/nauko_expressions.png` | Gallery アイテム（表情パック） |
-| `images/nauko_comic.png` | Gallery アイテム |
-| `images/nauko_design.png` | Gallery ワイドアイテム（キャラデザイン） |
-
-画像が存在しない場合でもレイアウトは崩れない設計。
+- 見出しは `h1`（なうこ）→ `h2`（各セクション）→ `h3`（Topicsの各項目）の順にする
+- 幅と余白の共通スタイルは `.section` クラスで付ける（`section` タグ自体にはスタイルを付けない）
+- 装飾だけの要素には `aria-hidden="true"` を付ける
+- 共通のフォントとイージングは `--font-round` / `--font-body` / `--font-mono` / `--ease-bounce` を使う
 
 ---
 
-## 未設定・要確認事項（TODO）
+## 画像ファイル
 
-- [ ] YouTubeチャンネルURL（現在 `https://www.youtube.com/@nauko` の仮置き）
-- [x] X（Twitter）リンクを追加 — CTAセクションに `https://x.com/nowko_chan` へのリンクを設置（`.cta-socials` / `.social-link`）
-- [x] OGP設定（SNSシェア用サムネイル・description）— `nauko_stream.png` をアイキャッチに使用。ホスティング後は `og:image` / `twitter:image` を絶対URLに変更すること
-- [ ] ホスティング先（GitHub Pages / Netlify / その他）
-- [ ] Google Analytics / アクセス解析を入れるか
+| パス | サイズ | 用途 |
+|------|--------|------|
+| `images/nauko.webp` | 720×959 | Hero キャラクター画像 |
+| `images/nauko_stream.webp` | 1086×976 | Gallery ワイド（ストリーム） |
+| `images/nauko_happy.webp` | 896×1193 | Gallery（表紙） |
+| `images/nauko_expressions.webp` | 1086×976 | Gallery（表情パック） |
+| `images/nauko_comic.webp` | 896×1200 | Gallery（コミック） |
+| `images/nauko_design.webp` | 1086×976 | Gallery ワイド（キャラデザイン） |
+| `images/ogp.jpg` | 1200×630 | SNSシェア用（`nauko_stream` から切り抜き） |
+| `images/apple-touch-icon.png` | 180×180 | スマホのホーム画面用アイコン |
+
+- 追加する画像はWebP（品質84前後）にし、`width` / `height` を必ず指定する
+- Hero画像は `fetchpriority="high"`、Gallery画像は `loading="lazy"` を付ける
+- 変換前のPNGはGit履歴（2026-09-10以前のコミット）に残っている
+
+---
+
+## SEO・SNSシェア
+
+- `meta description`、`canonical`、OGP、Twitter Card を設定
+- OGP画像は絶対URLで指定する（相対パスだとSNSで表示されない）
+- `sitemap.xml` を設置。`robots.txt` はドメイン直下でしか効かないため置かない
+
+---
+
+## アクセシビリティ
+
+- リンクはキーボード操作時（`:focus-visible`）に `--navy` の枠線を表示
+- 端末で「動きを減らす」（`prefers-reduced-motion`）が有効なら、全アニメーションを停止し、スクロール表示の要素も最初から表示
+- JavaScriptが無効でも全セクションが表示される（`html.js` のときだけ `.reveal` を隠す）
+
+---
+
+## 外部リンク
+
+| リンク | URL |
+|--------|-----|
+| YouTube | `https://www.youtube.com/@nowko`（要最終確認） |
+| X | `https://x.com/nowko_chan` |
+
+未対応の項目は `docs/task.md` で管理する。
 
 ---
 
@@ -156,3 +183,4 @@
 | 2026-03-15 | SVGファビコン追加（`favicon.svg`）、OGP / Twitter Card メタタグ追加（アイキャッチ: `nauko_stream.png`） |
 | 2026-07-12 | CTAセクションにXアカウント（`https://x.com/nowko_chan`）へのリンクを追加 |
 | 2026-07-12 | なうこの瞳の色（amber, `#f2a541`）を差し色として追加。構成・レイアウトは変えず、ハッシュタグ・Topics番号・ON AIRドット・猫耳の目・ポートレートリングに配色 |
+| 2027-01-01 | リポジトリを `nauko-lp` に一本化し `nauko_lp.html` を廃止。実際の色と合わない変数名（`--pink` 等）を変更、未使用CSSを削除、見出し構造を整理。画像のWebP化、OGP専用画像、SEO、アクセシビリティ対応。YouTubeリンクを `@nauko` から `@nowko` に変更 |
